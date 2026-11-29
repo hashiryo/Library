@@ -51,6 +51,7 @@ template <class T, size_t B= 700> class SortedPerBucket {
   return ret;
  }
  template <class All, class One> inline void update(size_t l, size_t r, const All &all, const One &one) {
+  if (l >= r) return;
   if (size_t i= l / B, j= r / B, k= l % B, m= r % B; i < j) {
    if (k) {
     for (dat[i].eval(); k < dat[i].n; k++) one(dat[i].a[k]);
