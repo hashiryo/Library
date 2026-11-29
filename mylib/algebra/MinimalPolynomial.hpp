@@ -41,7 +41,9 @@ public:
  MinimalPolynomial(const LinMap& M, Vector<mod_t> b): n(b.size()), bs(n) {
   static_assert(is_modint_v<mod_t>);
   Vector<mod_t> a(n);
-  for(size_t i= n; i--;) a[i]= rng(1, mod_t::mod() - 1);
+  bool nonzero= false;
+  for(size_t i= n; i--;) a[i]= rng(mod_t::mod()), nonzero|= a[i] != mod_t();
+  if(!nonzero && n) a[0]= mod_t(1);
   std::vector<mod_t> v((n + 1) << 1);
   for(size_t i= v.size(), j= 0;; b= M(b)) {
    if(j < n) bs[j]= b;
@@ -61,13 +63,15 @@ public:
  const mod_t& operator[](size_t k) const { return poly[k]; }
  const auto begin() const { return poly.begin(); }
  const auto end() const { return poly.end(); }
- size_t degree() const { return dg; }
+ size_t degree() const { return poly.size() - 1; }
 };
 template <class mod_t, class LinMap> mod_t linear_map_det(const LinMap& M, int n) {
  Vector<mod_t> b(n);
- for(int i= n; i--;) b[i]= rng(1, mod_t::mod() - 1);
+ bool nonzero= false;
+ for(int i= n; i--;) b[i]= rng(mod_t::mod()), nonzero|= b[i] != mod_t();
+ if(!nonzero && n) b[0]= mod_t(1);
  std::vector<mod_t> D(n);
- for(auto& x: D) x= rng(1, mod_t::mod() - 1);
+ for(auto& x: D) x= rng(1, mod_t::mod());
  auto f= [&](Vector<mod_t> a) {
   for(int i= n; i--;) a[i]*= D[i];
   return M(a);
