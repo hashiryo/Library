@@ -57,9 +57,9 @@ public:
  /* f -> g s.t. g(n) = sum_{m|n} f(m), add(T& a, T b): a+=b */
  template <class F> void divisor_zeta(const F& add) { _ZETA(_UP _FUN(j, j - k, add)) }
  /* f -> h s.t. f(n) = sum_{m|n} h(m), sub(T& a, T b): a-=b */
- template <class F> void divisor_mobius(const F& sub) { _ZETA(_UP _FUN(j, j - k, sub)) }
+ template <class F> void divisor_mobius(const F& sub) { _ZETA(_DWN _FUN(j, j - k, sub)) }
  /* f -> g s.t. g(n) = sum_{n|m} f(m), add(T& a, T b): a+=b */
- template <class F> void multiple_zeta(const F& add) { _ZETA(_UP _FUN(j - k, j, add)) }
+ template <class F> void multiple_zeta(const F& add) { _ZETA(_DWN _FUN(j - k, j, add)) }
  /* f -> h s.t. f(n) = sum_{n|m} h(m), sub(T& a, T b): a-=b */
  template <class F> void multiple_mobius(const F& sub) { _ZETA(_UP _FUN(j - k, j, sub)) }
 #undef _UP
