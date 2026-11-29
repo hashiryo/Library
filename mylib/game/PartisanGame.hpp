@@ -32,7 +32,9 @@ class DyadicRational {
   uint64_t D= 1ULL << (FracLen - __builtin_clzll(l.frac ^ rfrac));
   uint64_t f= (l.frac & (Denom - D)) | D;
   if (f < rfrac) return ret.integ= l.integ, ret.frac= f, ret;
-  D= 1ULL << (FracLen - __builtin_clzll((l.frac & (D - 1)) ^ (D - 1)));
+  uint64_t below= (l.frac & (D - 1)) ^ (D - 1);
+  if (below == 0) return ret.integ= l.integ, ret.frac= l.frac, ret;
+  D= 1ULL << (FracLen - __builtin_clzll(below));
   f= (l.frac & (Denom - D)) | D;
   return ret.integ= l.integ, ret.frac= f, ret;
  }
@@ -55,8 +57,10 @@ public:
  bool operator<=(const DyadicRational &r) const { return !(r < *this); }
  bool operator>=(const DyadicRational &r) const { return !(*this < r); }
  DyadicRational &operator+=(const DyadicRational &r) {
-  if ((frac+= r.frac) >= Denom) integ++, frac-= Denom;
-  return integ+= r.integ, *this;
+  const uint64_t rfrac= r.frac;
+  const int rinteg= r.integ;
+  if ((frac+= rfrac) >= Denom) integ++, frac-= Denom;
+  return integ+= rinteg, *this;
  }
  DyadicRational &operator-=(const DyadicRational &r) {
   frac= frac >= r.frac ? frac - r.frac : (integ--, frac + (Denom - r.frac));
@@ -66,7 +70,7 @@ public:
  DyadicRational operator+(const DyadicRational &r) const { return DyadicRational(*this)+= r; }
  DyadicRational operator-(const DyadicRational &r) const { return DyadicRational(*this)-= r; }
  friend std::istream &operator>>(std::istream &is, DyadicRational &r) {
-  double x;
+  double x= 0;
   return is >> x, r= DyadicRational(x), is;
  }
  friend std::ostream &operator<<(std::ostream &os, const DyadicRational &r) { return os << r.to_double(); }
