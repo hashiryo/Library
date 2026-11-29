@@ -18,7 +18,7 @@ template <class T> std::pair<std::vector<int>, std::vector<std::vector<int>>> lo
   }
  std::vector<std::vector<int>> cand(len);
  for (int i= n; i--;) {
-  if (idx[i] == len - 1 || (!cand[idx[i] + 1].empty() && a[i] < a[cand[idx[i] + 1].back()])) cand[idx[i]].emplace_back(i);
+  if (idx[i] == len - 1 || (!cand[idx[i] + 1].empty() && (strict ? a[i] < a[cand[idx[i] + 1].back()] : !(a[cand[idx[i] + 1].back()] < a[i])))) cand[idx[i]].emplace_back(i);
   else idx[i]= -1;
  }
  for (auto &c: cand) std::reverse(c.begin(), c.end());
