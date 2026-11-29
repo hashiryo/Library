@@ -8,6 +8,7 @@ class CartesianTree {
 public:
  template <class Vec> CartesianTree(const Vec &a, bool is_min= 1): rg(a.size()), ch(a.size(), std::array{-1, -1}), par(a.size(), -1) {
   const int n= a.size();
+  if (!n) return;
   auto comp= [&](int l, int r) { return (is_min ? a[l] < a[r] : a[l] > a[r]) || (a[l] == a[r] && l < r); };
   int st[n], t= 0;
   for (int i= n; i--; rg[i][1]= (t ? st[t - 1] : n), st[t++]= i)
