@@ -62,8 +62,11 @@ public:
  Int erase(Int x) { return erase(x, x); }
  Int erase(const ClosedSection &cs) { return erase(cs.l, cs.r); }
  Int mex(Int x) const {
-  auto cs= covered_by(x);
-  return cs ? cs.r + 1 : x;
+  auto it= std::prev(mp.upper_bound(ClosedSection{x, x}));
+  if (x < it->l || it->r < x) return x;
+  Int r= it->r;
+  for (auto nx= std::next(it); nx != mp.end() && nx->l == r + 1; nx= std::next(nx)) r= nx->r;
+  return r + 1;
  }
  friend std::ostream &operator<<(std::ostream &os, const RangeSet &rs) {
   os << "[";

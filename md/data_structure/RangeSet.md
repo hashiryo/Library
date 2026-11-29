@@ -32,7 +32,7 @@ documentation_of: ../../mylib/data_structure/RangeSet.hpp
 | 関数名 | 概要 | 計算量 |
 |:---|:---|:---|
 | `RangeSet()` | コンストラクタ。 | $O(1)$ |
-| `covered_by(l, r)` <br> `covered_by(x)` <br> `covered_by(cs)` | 指定した区間または点を完全に包含する区間を返す。存在しない場合は `l > r` となる無効な区間を返す。 | $O(\log N)$ |
+| `covered_by(l, r)` <br> `covered_by(x)` <br> `covered_by(cs)` | 指定した区間または点が収まる区間を返す。存在しない場合は `l > r` となる無効な区間を返す。 | $O(\log N)$ |
 | `insert(l, r)` <br> `insert(x)` <br> `insert(cs)` | 区間を追加する。既存の区間と重なる部分はマージされる。返り値は新たに追加された要素の総数。 | $O(k \log N)$ |
 | `erase(l, r)` <br> `erase(x)` <br> `erase(cs)` | 指定した区間と重なる部分を削除する。返り値は削除された要素の総数。 | $O(k \log N)$ |
 | `size()` | 管理している区間の数を返す（番兵は除く）。 | $O(1)$ |
@@ -41,6 +41,7 @@ documentation_of: ../../mylib/data_structure/RangeSet.hpp
 
 - $N$: 管理している区間の数。
 - $k$: `insert`, `erase` で操作対象の区間と重なる、または隣接する既存の区間の数。
+- `mex` は、`merge = false` で隣り合う区間が別々に残っているとき、右に続く区間を辿る分だけ余分にかかる。
 
 ## その他
 `std::ostream` に対応しており、`std::cout << rs;` のようにして内容を出力できる。
