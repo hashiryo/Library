@@ -14,6 +14,7 @@ template <class Int, bool reduction= true> struct Rational {
   auto it= str.find("/");
   if(it == std::string::npos) num= std::stoi(str), den= 1;
   else num= std::stoi(str.substr(0, it)), den= std::stoi(str.substr(it + 1));
+  if(den < 0) num= -num, den= -den;
   if constexpr(reduction) reduce(num, den);
  }
  static constexpr void reduce(Int& a, Int& b) {
