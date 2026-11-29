@@ -115,12 +115,13 @@ template <class T> struct DirichletSeries {
    if (p <= K)
     for (E[p]= y[p], i= p + 1; i <= K; ++i) E[i]= E[i - 1] + y[i];
   }
+  ret.X[0]= 0;
   for (size_t i= 1; i <= K; ++i) ret.X[i]= ret.X[i - 1] + ret.x[i];
   return ret;
  }
  inline T sum() const { return X[K + 1]; }
  inline T sum(uint64_t n) const { return n > K ? X[K + (double)N / n] : X[n]; }
- inline T operator()(uint64_t n) const { return n > K ? x[K + (double)N / n] : x[n]; }
+ inline T operator()(uint64_t n) const { return assert(n <= K), x[n]; }
 };
 // 1, zeta(s), O(K+L)
 template <class T> DirichletSeries<T> get_1(uint64_t N) {
@@ -157,7 +158,7 @@ template <class T> DirichletSeries<T> get_phi(uint64_t N) { return get_Id<T>(N)/
 template <class T>  // zeta(2s), O(K+L)
 DirichletSeries<T> get_1sq(uint64_t N) {
  DirichletSeries<T> ret(N);
- for (size_t i= 1, e= ret.x.size(); i * i <= e; ++i) ret.x[i * i]= 1;
+ for (size_t i= 1; i * i <= ret.K; ++i) ret.x[i * i]= 1;
  for (size_t i= 1; i <= ret.K; ++i) ret.X[i]= ret.X[i - 1] + ret.x[i];
  for (size_t l= ret.L; l; --l) ret.X[ret.K + l]= uint64_t(std::sqrt((double)N / l));
  return ret;
