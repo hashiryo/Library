@@ -109,7 +109,7 @@ template <class T> struct DirichletSeries {
    }
    for (i= K; i >= p; --i)
     for (l= K / i; l >= 2; l--) z[i * l]+= y[i] * x[l];
-   for (i= p= 1 << m; i <= K; ++i) ret.x[i]+= z[i] * tmp;
+   for (i= p= size_t(1) << m; i <= K; ++i) ret.x[i]+= z[i] * tmp;
    if (m + 1 == n) break;
    if (l= std::min<uint64_t>(L, uint64_t((double)N / p) / 2), y.swap(z), Y.swap(Z), std::fill_n(std::begin(Z) + 1, l, 0); p * 2 <= K) std::fill(std::begin(z) + p * 2, std::end(z), 0);
    if (p <= K)
