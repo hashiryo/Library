@@ -48,6 +48,7 @@ template <class String> struct SuffixArray {
  }
 public:
  SuffixArray(const String &S): s(S) {
+  if (s.empty()) return;
   std::vector<int> s_cpy(s.size() + 1);
   if constexpr (std::is_convertible_v<String, std::string>) std::copy(s.begin(), s.end(), s_cpy.begin()), sa= sa_is(s_cpy, 128), sa.erase(sa.begin());
   else {
@@ -89,7 +90,7 @@ struct LCPArray {
  std::vector<int> rnk;
  template <class String> LCPArray(const SuffixArray<String> &sa): rnk(sa.size()) {
   const int n= sa.size(), log= n > 2 ? 31 - __builtin_clz(n - 2) : 0;
-  dat.resize(log + 1), dat[0].resize(n - 1);
+  dat.resize(log + 1), dat[0].resize(n ? n - 1 : 0);
   auto &lcp= dat[0];
   for (int i= n; i--;) rnk[sa[i]]= i;
   for (int i= 0, h= 0; i < n; ++i) {
