@@ -10,6 +10,10 @@ struct SuffixTree {
  template <class String> SuffixTree(const SuffixArray<String>& sa, const LCPArray& lcp): suf(sa.size()) {
   const int n= sa.size();
   node.emplace_back(0, n, 0, 0);
+  if(n == 0) {
+   graph.n= 1, tree= HeavyLightDecomposition(graph.adjacency_vertex(1), 0);
+   return;
+  }
   if(n == 1) {
    graph.add_edge(0, 1), graph.n= 2, tree= HeavyLightDecomposition(graph.adjacency_vertex(1), 0), node.emplace_back(0, 1, 0, 1), suf[0]= 1;
    return;

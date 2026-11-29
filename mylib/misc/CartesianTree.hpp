@@ -4,7 +4,7 @@
 class CartesianTree {
  std::vector<std::array<int, 2>> rg, ch;
  std::vector<int> par;
- int rt;
+ int rt= -1;
 public:
  template <class Vec> CartesianTree(const Vec &a, bool is_min= 1): rg(a.size()), ch(a.size(), std::array{-1, -1}), par(a.size(), -1) {
   const int n= a.size();

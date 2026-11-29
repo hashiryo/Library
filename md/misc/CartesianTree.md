@@ -11,7 +11,7 @@ documentation_of: ../../mylib/misc/CartesianTree.hpp
 | --- |---| ---|
 | `CartesianTree(Vec a, bool is_min)` | コンストラクタ.<br> 配列 $(a_n)$ をもとに構築. `is_min` が` true` なら 最小値, `false` なら 最大値 が親になるように構築. <br> 極大長方形のアルゴリズム.<br> 計算量は $O(N)$ ||
 | `range(int i)`                         | 次の条件を満たす半開区間 $\lbrack l, r)$ を返す. <br> 1. $i \in \lbrace l,\dots,r-1\rbrace$<br> 2. $\min_{j \in \lbrace l,\dots,r-1\rbrace} \lbrace a_j  \rbrace = a_i$ <br> ( `is_min` が `true` の場合, `false` なら $\max$ ) <br> 3. 極大. つまり <br> $\min_{j \in \lbrace l-1,\dots,r-1\rbrace} \lbrace a_j  \rbrace \neq a_i$ かつ $\min_{j \in \lbrace l,\dots,r\rbrace} \lbrace a_j  \rbrace \neq a_i$ <br>( `is_min` が `true` の場合, `false` なら $\max$ ) |<img src="/img/cartesiantree_range.svg" width="100%">|
-| `root()`                               | Cartesian-Treeの根を返す. ||
+| `root()`                               | Cartesian-Treeの根を返す. 空の列なら $-1$. ||
 | `parent(int i)`                        | Cartesian-Treeの頂点 $i$ の親を返す. |<img src="/img/cartesiantree_parent.svg" width="100%">|
 | `children(int i)`                      | Cartesian-Treeの頂点 $i$ の子を返す. <br> 二分木なので`array<int,2>` で返す. いない場合 $-1$.|<img src="/img/cartesiantree_children.svg" width="100%">|
 
