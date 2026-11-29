@@ -34,7 +34,11 @@ template <class T, class F> T additive_sum(const CumSumQuotient<T>& P, const F& 
  T ret= P.sum();
  for(uint64_t d= 2, nN, nd; nN= double(P.N) / d; d= nd) ret+= P(nN) * ((nd= double(P.N) / nN + 1) - d);
  for(uint64_t p: enumerate_primes(P.K))
-  for(uint64_t pw= p * p, e= 2; pw <= P.N; ++e, pw*= p) ret+= (f(p, e) - f(p, e - 1)) * (P.N / pw);
+  for(uint64_t pw= p * p, e= 2; pw <= P.N; ++e) {
+   ret+= (f(p, e) - f(p, e - 1)) * (P.N / pw);
+   if(pw > P.N / p) break;
+   pw*= p;
+  }
  return ret;
 }
 template <class T, class F> T multiplicative_sum(CumSumQuotient<T> P, const F& f) {
