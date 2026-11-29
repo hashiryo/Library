@@ -51,8 +51,8 @@ public:
    return r - l + 1;
   }
   if (x <= l && l <= y) {
-   if (x < l) mp.insert({x, l - 1});
    sum+= y - l + 1, it= mp.erase(it);
+   if (x < l) mp.insert({x, l - 1});
   } else std::advance(it, 1);
   for (; it->r <= r; it= mp.erase(it)) sum+= it->r - it->l + 1;
   if (x= it->l, y= it->r; x <= r && r <= y)
