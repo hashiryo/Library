@@ -266,7 +266,7 @@ public:
  void apply_ball(PK... xs, pos_t r, E a) {
   static_assert(dual_v<M>, "\"apply_ball\" is not available");
   long_pos_t r2= long_pos_t(r) * r;
-  app(-ns.empty(), in_ball({xs...}, r2), inall_ball({xs...}, r2), out({xs...}, r2), a);
+  app(-ns.empty(), in_ball({xs...}, r2), inall_ball({xs...}, r2), out_ball({xs...}, r2), a);
  }
  void set(PK... xs, T v) { assert(ns.size()), assert(set<1>(0, {xs...}, v)); }
  void mul(PK... xs, T v) {
