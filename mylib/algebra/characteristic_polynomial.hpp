@@ -18,7 +18,14 @@ template <class K> Matrix<K> hessenberg(Matrix<K> A, bool mint= false) {
    for(; r--;) std::swap(A[r][j + 1], A[r][i]);
   }
   if(is_zero(A[j + 1][j])) continue;
-  if(K s, iv; mint) {
+  if constexpr(std::is_floating_point_v<K>) {
+   K s, iv= K(1) / A[j + 1][j];
+   for(i= j + 2; i < n; ++i)
+    if(!is_zero(A[i][j])) {
+     for(s= A[i][r= j] * iv; r < n; ++r) A[i][r]-= s * A[j + 1][r];
+     for(; r--;) A[r][j + 1]+= s * A[r][i];
+    }
+  } else if(K s, iv; mint) {
    for(i= j + 2; i < n; ++i)
     if(!is_zero(A[i][j])) {
      K m00= K(1), m01= K(), m10= K(), m11= K(1);
