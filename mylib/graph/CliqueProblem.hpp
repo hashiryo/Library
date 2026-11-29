@@ -56,7 +56,10 @@ class CliqueProblem {
  }
 public:
  CliqueProblem(int n): n(n), m((n + 127) >> 7), adj_(n * m) {}
- void add_edge(int u, int v) { adj_[u * m + (v >> 7)]|= u128(1) << (v & 127), adj_[v * m + (u >> 7)]|= u128(1) << (u & 127); }
+ void add_edge(int u, int v) {
+  if (u == v) return;
+  adj_[u * m + (v >> 7)]|= u128(1) << (v & 127), adj_[v * m + (u >> 7)]|= u128(1) << (u & 127);
+ }
  std::vector<u16> get_max_clique() const { return calc(false); }
  std::vector<u16> get_max_independent_set() const { return calc(true); }
  std::vector<u16> get_min_vertex_cover() const {
