@@ -11,3 +11,6 @@ docs/.vitepress/dist/
 docs/.vitepress/cache/
 site/
 .cache/
+
+# Claude Code の手元の設定。手元の絶対パスを書くので、各自の手元にだけ置く。
+/.claude/settings.json
