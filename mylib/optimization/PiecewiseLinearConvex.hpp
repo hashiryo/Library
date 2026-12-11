@@ -463,7 +463,7 @@ public:
   }
   std::array<T, 2> ret= {bx[0], bx[1]};
   int t= mn;
-  if(!t) return ret;
+  if(!t) return bf[0] && bf[1] ? ret : std::array<T, 2>{1, 0};  // constant: unbounded unless both ends exist
   bool r= lt(0, o[0]);
   if(r && lt(0, o[1])) ret[0]= ret[1]= n[t].x;
   else if(ret[!r]= n[t].x, t= lr[r]; t) {
