@@ -72,7 +72,7 @@ template <class R> vector<Point<R>> cross_points(const Circle<R>& c, const Segme
 template <class R> vector<Point<R>> cross_points(const Segment<R>& s, const Circle<R>& c) { return cross_points(c, s); }
 template <class R> Circle<R> circumscribed_circle(const Point<R>& A, const Point<R>& B, const Point<R>& C) {
  Point u= !(B - A), v= C - A, o= (A + B + dot(C - B, v) / dot(u, v) * u) / 2;
- return {o, dist(A, o)};
+ return {o, R(dist(A, o))};
 }
 template <class R> Circle<R> inscribed_circle(const Point<R>& A, const Point<R>& B, const Point<R>& C) {
  R a= dist(B, C), b= dist(C, A), c= dist(A, B), s= (a + b + c) / 2;

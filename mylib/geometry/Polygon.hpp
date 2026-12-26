@@ -96,6 +96,7 @@ template <class K> make_long_t<K> dist2(const Polygon<K>& g, const Segment<K>& s
 }
 template <class K> make_long_t<K> dist2(const Segment<K>& s, const Polygon<K>& g) { return dist2(g, s); }
 template <class K> make_long_t<K> dist2(const Polygon<K>& g, const Polygon<K>& h) {
+ if(g.where(h[0]) != -1 || h.where(g[0]) != -1) return 0;  // one may contain the other without touching its edges
  make_long_t<K> ret= numeric_limits<make_long_t<K>>::max();
  for(const auto& e: g.edges()) ret= min(ret, dist2(h, e));
  return ret;
