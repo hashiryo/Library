@@ -72,7 +72,7 @@ template <class K> CCW ccw(const Point<K>& p0, const Point<K>& p1, const Point<K
  if constexpr(is_floating_point_v<K>) s= sgn(sgn(cross(a, b) / sqrt(norm2(a) * norm2(b))));
  else s= sgn(cross(a, b));
  if(s) return s > 0 ? COUNTER_CLOCKWISE : CLOCKWISE;
- if(K d= dot(a, b); sgn(d) < 0) return ONLINE_BACK;
+ if(make_long_t<K> d= dot(a, b); sgn(d) < 0) return ONLINE_BACK;
  else return sgn(d - norm2(a)) > 0 ? ONLINE_FRONT : ON_SEGMENT;
 }
 template <class K> struct Line;
