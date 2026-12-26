@@ -133,6 +133,7 @@ public:
  const T& operator[](vertex_id x) { return get(x); }
  const T& get(vertex_id x) {
   static_assert(monoid_v<M> || dual_v<M>, "\"get\" is not available\n");
+  if constexpr(dual_v<M>) splay(x + n_st);
   return n[x + n_st].val;
  }
  void set(vertex_id x, T val) {
